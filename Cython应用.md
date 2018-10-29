@@ -7,7 +7,7 @@ cd Cython-0.25.2
 python setup.py install
 ```
 
-### Cython应用
+### Cython使用
 这样Cython模块就安装成功了
 　　然后我们首先看一下cython的基本使用，首先 mkdir hello_pack && cd hello_pack 建立一个目录并且进入，然后编写一个hello.pyx的脚本，代码如下：
 ```
@@ -64,7 +64,7 @@ setup(
 
 
 
-二、Cython和Python程序性能
+### Cython和Python程序性能
 
 　　首先我们编写一个compute.py，封装了两个计算的方法，代码如下：
 ```
