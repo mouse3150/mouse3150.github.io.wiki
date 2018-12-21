@@ -50,7 +50,7 @@ public class MainClientExec implements ClientExecChain {
             final HttpRequestWrapper request,
             final HttpClientContext context,
             final HttpExecutionAware execAware) throws IOException, HttpException {
-　　　　　//从连接管理器HttpClientConnectionManager中获取一个连接请求ConnectionRequest
+　　　　　**//从连接管理器HttpClientConnectionManager中获取一个连接请求ConnectionRequest**
         final ConnectionRequest connRequest = connManager.requestConnection(route, userToken);final HttpClientConnection managedConn;
         final int timeout = config.getConnectionRequestTimeout();
         //从连接请求ConnectionRequest中获取一个被管理的连接HttpClientConnection
