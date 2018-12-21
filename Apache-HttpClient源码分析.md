@@ -21,3 +21,69 @@ HTTP协议是无状态的协议，即每一次请求都是互相独立的。因�
 2. 代理服务器可能无法支持keep-alive，因为一些代理是“盲中继”，无法理解首部的含义，只是将首部逐跳转发。所以可能造成客户端与服务端都保持了连接，但是代理不接受该连接上的数据。
 
 ## 三、HTTP/1.1的持久连接
+
+HTTP/1.1采取持久连接的方式替代了Keep-Alive。
+HTTP/1.1的连接默认情况下都是持久连接。如果要显式关闭，需要在报文中加上Connection:Close首部。即在HTTP/1.1中，所有的连接都进行了复用。然而如同Keep-Alive一样，空闲的持久连接也可以随时被客户端与服务端关闭。不发送Connection:Close不意味着服务器承诺连接永远保持打开。
+
+## 四、HttpClient如何生成持久连接
+
+HttpClien中使用了连接池来管理持有连接，同一条TCP链路上，连接是可以复用的。HttpClient通过连接池的方式进行连接持久化。
+
+其实“池”技术是一种通用的设计，其设计思想并不复杂：
+1. 当有连接第一次使用的时候建立连接
+2. 结束时对应连接不关闭，归还到池中
+3. 下次同个目的的连接可从池中获取一个可用连接
+4. 定期清理过期连接
+所有的连接池都是这个思路，不过我们看HttpClient源码主要关注两点：
+
+* 连接池的具体设计方案，以供以后自定义连接池参考
+* 如何与HTTP协议对应上，即理论抽象转为代码的实现
+
+### 4.1 HttpClient连接池的实现
+HttpClient关于持久连接的处理在下面的代码中可以集中体现，下面从MainClientExec摘取了和连接池相关的部分，去掉了其他部分：
+```
+public class MainClientExec implements ClientExecChain {
+ 
+    @Override
+    public CloseableHttpResponse execute(
+            final HttpRoute route,
+            final HttpRequestWrapper request,
+            final HttpClientContext context,
+            final HttpExecutionAware execAware) throws IOException, HttpException {
+　　　　　//从连接管理器HttpClientConnectionManager中获取一个连接请求ConnectionRequest
+        final ConnectionRequest connRequest = connManager.requestConnection(route, userToken);final HttpClientConnection managedConn;
+        final int timeout = config.getConnectionRequestTimeout();
+        //从连接请求ConnectionRequest中获取一个被管理的连接HttpClientConnection
+        managedConn = connRequest.get(timeout > 0 ? timeout : 0, TimeUnit.MILLISECONDS);
+　　　　 //将连接管理器HttpClientConnectionManager与被管理的连接HttpClientConnection交给一个ConnectionHolder持有
+        final ConnectionHolder connHolder = new ConnectionHolder(this.log, this.connManager, managedConn);
+        try {
+            HttpResponse response;
+            if (!managedConn.isOpen()) {
+　　　　　　　　　　//如果当前被管理的连接不是出于打开状态，需要重新建立连接
+                establishRoute(proxyAuthState, managedConn, route, request, context);
+            }
+　　　　　　　//通过连接HttpClientConnection发送请求
+            response = requestExecutor.execute(request, managedConn, context);
+　　　　　　　//通过连接重用策略判断是否连接可重用         
+            if (reuseStrategy.keepAlive(response, context)) {
+                //获得连接有效期
+                final long duration = keepAliveStrategy.getKeepAliveDuration(response, context);
+                //设置连接有效期
+                connHolder.setValidFor(duration, TimeUnit.MILLISECONDS);
+　　　　　　　　　 //将当前连接标记为可重用状态
+                connHolder.markReusable();
+            } else {
+                connHolder.markNonReusable();
+            }
+        }
+        final HttpEntity entity = response.getEntity();
+        if (entity == null || !entity.isStreaming()) {
+            //将当前连接释放到池中，供下次调用
+            connHolder.releaseConnection();
+            return new HttpResponseProxy(response, null);
+        } else {
+            return new HttpResponseProxy(response, connHolder);
+        }
+}
+```
