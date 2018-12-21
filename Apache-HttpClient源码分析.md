@@ -50,7 +50,7 @@ public class MainClientExec implements ClientExecChain {
             final HttpRequestWrapper request,
             final HttpClientContext context,
             final HttpExecutionAware execAware) throws IOException, HttpException {
-　　　　　\*\*//从连接管理器HttpClientConnectionManager中获取一个连接请求ConnectionRequest\*\*
+　　　　 //从连接管理器HttpClientConnectionManager中获取一个连接请求ConnectionRequest
         final ConnectionRequest connRequest = connManager.requestConnection(route, userToken);final HttpClientConnection managedConn;
         final int timeout = config.getConnectionRequestTimeout();
         //从连接请求ConnectionRequest中获取一个被管理的连接HttpClientConnection
@@ -60,7 +60,7 @@ public class MainClientExec implements ClientExecChain {
         try {
             HttpResponse response;
             if (!managedConn.isOpen()) {
-　　　　　　　　　　//如果当前被管理的连接不是出于打开状态，需要重新建立连接
+　　　　　　　　　//如果当前被管理的连接不是出于打开状态，需要重新建立连接
                 establishRoute(proxyAuthState, managedConn, route, request, context);
             }
 　　　　　　　//通过连接HttpClientConnection发送请求
@@ -87,3 +87,5 @@ public class MainClientExec implements ClientExecChain {
         }
 }
 ```
+在Http请求过程中对连接的处理是和协议规范是一致的，这里要展开讲一下具体实现。
+PoolingHttpClientConnectionManager是HttpClient默认的连接管理器，首先通过requestConnection()获得一个连接的请求，** 注意这里不是连接。**
