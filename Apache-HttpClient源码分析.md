@@ -88,4 +88,34 @@ public class MainClientExec implements ClientExecChain {
 }
 ```
 在Http请求过程中对连接的处理是和协议规范是一致的，这里要展开讲一下具体实现。
-PoolingHttpClientConnectionManager是HttpClient默认的连接管理器，首先通过requestConnection()获得一个连接的请求，** 注意这里不是连接。**
+PoolingHttpClientConnectionManager是HttpClient默认的连接管理器，首先通过requestConnection()获得一个连接的请求，注意这里不是连接。
+
+```
+public ConnectionRequest requestConnection(
+            final HttpRoute route,
+            final Object state) {final Future<CPoolEntry> future = this.pool.lease(route, state, null);
+        return new ConnectionRequest() {
+            @Override
+            public boolean cancel() {
+                return future.cancel(true);
+            }
+            @Override
+            public HttpClientConnection get(
+                    final long timeout,
+                    final TimeUnit tunit) throws InterruptedException, ExecutionException, ConnectionPoolTimeoutException {
+                final HttpClientConnection conn = leaseConnection(future, timeout, tunit);
+                if (conn.isOpen()) {
+                    final HttpHost host;
+                    if (route.getProxyHost() != null) {
+                        host = route.getProxyHost();
+                    } else {
+                        host = route.getTargetHost();
+                    }
+                    final SocketConfig socketConfig = resolveSocketConfig(host);
+                    conn.setSocketTimeout(socketConfig.getSoTimeout());
+                }
+                return conn;
+            }
+        };
+    }
+```
