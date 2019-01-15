@@ -6,10 +6,24 @@ ElasticSearch支持基于地理位置的搜索和聚合分析，地理坐标点�
 ```
 {
   "name":     "Chipotle Mexican Grill",
-  "location": "40.715, -74.011" <1>
+  "location": "40.715, -74.011"
 }
 ```
-<2> 明确以lat和lon作为属性的对象；
-<3> 数组形式表示 [lon,lat]。
-
-支持的空间运算函数：
+* 明确以lat和lon作为属性的对象；
+```
+{
+  "name":     "Pala Pizza",
+  "location": {
+    "lat":     40.722,
+    "lon":    -73.989
+  }
+}
+```
+* 数组形式表示 [lon, lat]
+```
+{
+  "name":     "Mini Munchies Pizza",
+  "location": [ -73.983, 40.719 ] <3>
+}
+```
+#### 支持的空间运算函数：
