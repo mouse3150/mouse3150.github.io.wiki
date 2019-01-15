@@ -36,17 +36,9 @@ ElasticSearch支持基于地理位置的搜索和聚合分析，地理坐标点�
 ```
 
 #### 2.支持的空间运算函数
-* geo_bounding_box:: 
-
-找出落在指定矩形框中的坐标点
-* geo_distance:: 
-
-找出与指定位置在给定距离内的点
-* geo_distance_range:: 
-
-找出与指定点距离在给定最小距离和最大距离之间的点
-* geo_polygon:: 
-
-找出落在多边形中的点。这个过滤器使用代价很大。当你觉得自己需要使用它，最好先看看 geo-shapes（`Why？`）
+* geo_bounding_box::  找出落在指定矩形框中的坐标点
+* geo_distance::   找出与指定位置在给定距离内的点
+* geo_distance_range::   找出与指定点距离在给定最小距离和最大距离之间的点
+* geo_polygon::   找出落在多边形中的点。这个过滤器使用代价很大。当你觉得自己需要使用它，最好先看看 geo-shapes（`Why？`）
 
 
