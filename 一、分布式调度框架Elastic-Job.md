@@ -55,6 +55,17 @@ Elastic-Job配置分为3个层级:
 
 ## Elastic-Job源码分析
 
+### zookeeper上的节点
+<b>注册中心</b>在定义的命名空间下，创建作业名称节点，用于区分不同作业，所以作业一旦创建则不能修改作业名称，如果修改名称将视为新的作业。
+
+作业名称节点下又包含5个数据子节点，分别是:
+* config,config节点保存作业配置信息，以JSON格式存储； 
+* instances, instances节点保存作业运行实例信息，子节点是当前作业运行实例的主键；
+* sharding,sharding节点保存作业分片信息，子节点是分片项序号，从零开始，至分片总数减一；
+* servers,servers节点保存作业服务器信息，子节点是作业服务器的IP地址；
+* leader,leader节点保存作业服务器主节点信息，分为election，sharding和failover三个子节点，分别用于主节点选举，分片和失效转移处理。
+
+
 ### job配置
 
 
