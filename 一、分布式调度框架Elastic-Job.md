@@ -65,6 +65,8 @@ Elastic-Job配置分为3个层级:
 * servers,servers节点保存作业服务器信息，子节点是作业服务器的IP地址；
 * leader,leader节点保存作业服务器主节点信息，分为election，sharding和failover三个子节点，分别用于主节点选举，分片和失效转移处理。
 
+Elastic-Job-Lite源码由两个入口，一个是JobSchedule类的init方法，当启动服务时，程序会进入该方法，进行任务的初始化等操作；另一个是LiteJob类，它实现了Quartz框架的Job接口，当定时任务启动时，会进入该实现类，完成失效转移项执行、重新分片、获取并执行本机任务项、错过任务重触发等操作。
+
 
 ### job配置
 
