@@ -9,6 +9,7 @@ Elastic-Job[介绍](http://elasticjob.io/docs/elastic-job-lite/00-overview/)是�
   （1）任务分片，及分片策略
 
   （2）Elastic-Job特性：弹性伸缩；失效转移；容错处理...
+
 * Elastic-Job源码分析；
 
 ## 定时调度应用场景
@@ -29,14 +30,23 @@ Elastic-job就可以帮助我们解决上面2个问题，Elastic-job底层的任
 
 ### 作业类型
 Elastic-job提供了三种类型的作业：
-* Simple类*型作业
+* Simple类型作业
 * Dataflow类型作业
 * Script类型作业
+
 (1) SimpleJob需要实现SimpleJob接口，意为简单实现，未经过任何封装，与quartz原生接口相似。
 
 (2) Dataflow类型用于处理数据流，需实现DataflowJob接口。该接口提供2个方法可供覆盖，分别用于抓取(fetchData)和处理(processData)数据。可通过DataflowJobConfiguration配置是否流式处理。流式处理数据只有fetchData方法的返回值为null或集合长度为空时，作业才停止抓取，否则作业将一直运行下去； 非流式处理数据则只会在每次作业执行过程中执行一次fetchData方法和processData方法，随即完成本次作业。
 
 (3) Script类型作业意为脚本类型作业，支持shell，python，perl等所有类型脚本，使用不多，可以参见github文档。
+
+### 作业配置
+
+Elastic-Job配置分为3个层级:
+1. Core
+2. Type
+3. Root
+每个层级使用相似于装饰者模式的方式装配。Core对应JobCoreConfiguration，用于提供作业核心配置信息。Type对应JobTypeConfiguration，有3个子类分别对应SIMPLE，DATAFLOW，SCRIPT类型作业，提供3种作业需要的不同配置。Root对应JobRootConfiguration，有2个子类分别对应Lite和Cloud部署类型，提供不同部署类型所需的配置。
 
 ## Elastic-Job源码分析
 
