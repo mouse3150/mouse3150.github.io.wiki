@@ -46,6 +46,7 @@ Elastic-Job配置分为3个层级:
 1. Core
 2. Type
 3. Root
+
 每个层级使用相似于装饰者模式的方式装配。Core对应JobCoreConfiguration，用于提供作业核心配置信息。Type对应JobTypeConfiguration，有3个子类分别对应SIMPLE，DATAFLOW，SCRIPT类型作业，提供3种作业需要的不同配置。Root对应JobRootConfiguration，有2个子类分别对应Lite和Cloud部署类型，提供不同部署类型所需的配置。
 
 ## Elastic-Job源码分析
