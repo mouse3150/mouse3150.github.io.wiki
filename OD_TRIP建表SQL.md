@@ -14,12 +14,8 @@ CREATE TABLE "public"."od_trip_geom_2" (
 
 "label" int2 comment '刷卡类型标记，0表示上车刷卡，1表示下车刷卡',
 
-)
-
-WITH (OIDS=FALSE)
-
-;
+)WITH (OIDS=FALSE);
 
 
-设计原则：
+### 说明：
 1. 每次刷卡事件保存一条记录，通过空间类分析人的活动范围和
