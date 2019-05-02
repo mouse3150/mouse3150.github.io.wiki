@@ -14,7 +14,7 @@ CREATE TABLE "public"."od_trip_geom_2" (
 
 "label" int2 comment '刷卡类型标记，0表示上车刷卡，1表示下车刷卡',
 
-)WITH (OIDS=FALSE);
+) WITH (OIDS=FALSE);
 
 
 ### 说明：
