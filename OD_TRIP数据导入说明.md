@@ -1,3 +1,22 @@
 ### 1. 修改Datax postgresqlwriter配置
 ${DATAX_HOME}/plugin/writer/postgresqlwriter/plugin.json
+
 把“com.alibaba.datax.plugin.writer.postgresqlwriter.PostgresqlWriter”改成“com.alibaba.datax.plugin.writer.postgresqlwriter.PostgresqlWriterWithHolder”
+
+### 2.建PostgreSQL数据表
+[建表脚本]()
+
+### 3.组织数据
+将数据整理成[OD_TRIP数据规格]()
+
+### 4.配置Datax脚本
+根据自己环境修改脚本：
+* 数据库链接地址、用户名、密码及表名（与第2步建表名称一致）, jdbcUrl,password,username,table。
+* csv数据位置:"path": ["D:/echarts/od_trip/normal_data.csv"],
+
+### 5. 执行脚本
+```
+${DATAX_HOME}/bin/datax.py D:/datax.json
+```
+
+Datax GitHub: https://github.com/alibaba/DataX
