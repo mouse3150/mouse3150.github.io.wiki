@@ -3,7 +3,7 @@
 
 
 ## OD_TRIP数据导入
-* [#使用说明]()
+* [#OD_TRIP数据导入说明]()
 * [#PostgreSQL建表脚本](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP%E5%BB%BA%E8%A1%A8SQL)
 * [#OD_TRIP数据规格](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP%E6%95%B0%E6%8D%AE%E8%A7%84%E6%A0%BC)
 * [#OD_TRIP Datax脚本](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP-Datax%E8%84%9A%E6%9C%AC)
