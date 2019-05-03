@@ -18,5 +18,8 @@ ${DATAX_HOME}/plugin/writer/postgresqlwriter/plugin.json
 ```
 ${DATAX_HOME}/bin/datax.py D:/datax.json
 ```
+说明：运行需要python、java环境
+
+
 
 Datax GitHub: https://github.com/alibaba/DataX
