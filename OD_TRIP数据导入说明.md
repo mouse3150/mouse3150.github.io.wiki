@@ -4,7 +4,7 @@ ${DATAX_HOME}/plugin/writer/postgresqlwriter/plugin.json
 把“com.alibaba.datax.plugin.writer.postgresqlwriter.PostgresqlWriter”改成“com.alibaba.datax.plugin.writer.postgresqlwriter.PostgresqlWriterWithHolder”
 
 ### 2.建PostgreSQL数据表
-[建表脚本]()
+[建表脚本](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP%E5%BB%BA%E8%A1%A8SQL)
 
 ### 3.组织数据
 将数据整理成[OD_TRIP数据规格]()
