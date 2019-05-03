@@ -7,7 +7,7 @@ ${DATAX_HOME}/plugin/writer/postgresqlwriter/plugin.json
 [建表脚本](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP%E5%BB%BA%E8%A1%A8SQL)
 
 ### 3.组织数据
-将数据整理成[OD_TRIP数据规格]()
+将数据整理成[OD_TRIP数据规格](https://github.com/mouse3150/mouse3150.github.io/wiki/OD_TRIP%E6%95%B0%E6%8D%AE%E8%A7%84%E6%A0%BC)
 
 ### 4.配置Datax脚本
 根据自己环境修改脚本：
