@@ -5,12 +5,14 @@ ZooKeeper可以运行在多种系统平台上面，表1展示了zk支持的系�
 
 表1：ZooKeeper支持的运行平台
 
-系统	开发环境	生产环境
-Linux	支持	支持
-Solaris	支持	支持
-FreeBSD	支持	支持
-Windows	支持	不支持
-MacOS	支持	不支持
+|系统|开发环境|生产环境|
+|------|-----|-------|
+|Linux|	支持|支持|
+|Solaris|支持|支持|
+|FreeBSD|支持|支持
+|Windows|支持|不支持|
+|MacOS|支持|不支持|
+
 ZooKeeper是用Java编写的，运行在Java环境上，因此，在部署zk的机器上需要安装Java运行环境。为了正常运行zk，我们需要JRE1.6或者以上的版本。 
 对于集群模式下的ZooKeeper部署，3个ZooKeeper服务进程是建议的最小进程数量，而且不同的服务进程建议部署在不同的物理机器上面，以减少机器宕机带来的风险，以实现ZooKeeper集群的高可用。 
 ZooKeeper对于机器的硬件配置没有太大的要求。例如，在Yahoo!内部，ZooKeeper部署的机器其配置通常如下：双核处理器，2GB内存，80GB硬盘。
