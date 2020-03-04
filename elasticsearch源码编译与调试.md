@@ -1,4 +1,4 @@
-1. elasticsearch编译为 idea 工程：
+## 1. elasticsearch编译为 idea 工程：
 
 ```
 gradlew idea
@@ -10,12 +10,12 @@ gradlew idea
 
 ```gradlew idea -debug```
 
-2. 编译源代码：
+## 2. 编译源代码：
 ```
 gradlew build
 ```
 
-2. 导入IDEA, Edit Configurations
+## 3. 导入IDEA, Edit Configurations
 
 Main Class : org.elasticsearch.bootstrap.Elasticsearch
 
@@ -29,8 +29,12 @@ VM Option :
 
 Use classpath of modules: elasticsearch.server.main
 
-
+## 3. 启动异常
+（1）、java.lang.NoClassDefFoundError: org/elasticsearch/plugins/ExtendedPluginsClassLoader
+解决方案：changing "compileOnly project(':libs:elasticsearch-plugin-classloader')" to "compile project(':libs:elasticsearch-plugin-classloader')" 
 
 3.编译源代码
 
 gradlew build
+
+
